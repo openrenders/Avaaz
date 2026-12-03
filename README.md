@@ -21,7 +21,7 @@ cd Avaaz
 bash install.sh
 ```
 
-The installer registers an `avaaz` command in `~/.local/bin` and creates a desktop launcher in `~/.local/share/applications`.
+The installer registers an `avaaz` command in `~/.local/bin`, installs the application icon under `~/.local/share/icons/hicolor`, and creates a desktop launcher in `~/.local/share/applications`. The NW.js window also loads `icon.svg` from the project, so the icon is assigned to the running application window as well as its launcher.
 
 Launch the desktop application:
 
