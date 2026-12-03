@@ -152,6 +152,7 @@ Icon=avaaz
 Terminal=false
 Categories=AudioVideo;Audio;AudioVideoEditing;
 StartupNotify=true
+StartupWMClass=Avaaz
 DESKTOP
 if [[ -f "$repo_dir/icon.svg" ]]; then
 	install -m 644 "$repo_dir/icon.svg" "$local_icons/avaaz.svg"
