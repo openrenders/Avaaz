@@ -14,6 +14,7 @@ ok() { printf '  \033[1;32m✓\033[0m %s\n' "$*"; }
 warn() { printf '  \033[1;33m!\033[0m %s\n' "$*"; }
 die() { printf '\n  \033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
+[[ -f "$repo_dir/icon.svg" ]] || die "Application icon not found: $repo_dir/icon.svg"
 mkdir -p "$local_bin" "$local_apps" "$local_icons" "$config_dir"
 
 find_nw_runtime() {
@@ -141,6 +142,8 @@ esac
 AVAAZ_LAUNCHER
 chmod 755 "$local_bin/avaaz"
 
+install -m 644 "$repo_dir/icon.svg" "$local_icons/avaaz.svg"
+
 cat > "$local_apps/avaaz.desktop" <<DESKTOP
 [Desktop Entry]
 Version=1.0
@@ -148,20 +151,17 @@ Type=Application
 Name=Avaaz
 Comment=Multitrack audio editor
 Exec="$local_bin/avaaz" launch
-Icon=avaaz
+Icon=$local_icons/avaaz.svg
 Terminal=false
 Categories=AudioVideo;Audio;AudioVideoEditing;
 StartupNotify=true
-StartupWMClass=Avaaz
 DESKTOP
-if [[ -f "$repo_dir/icon.svg" ]]; then
-	install -m 644 "$repo_dir/icon.svg" "$local_icons/avaaz.svg"
-fi
 if command -v update-desktop-database >/dev/null 2>&1; then
 	update-desktop-database "$local_apps" >/dev/null 2>&1 || true
 fi
 ok "Registered command: $local_bin/avaaz"
 ok "Desktop launcher: $local_apps/avaaz.desktop"
+ok "Installed icon: $local_icons/avaaz.svg"
 ok "NW.js: $nw_command ($nw_source)"
 say 'Installation complete'
 printf '  Launch Avaaz: avaaz\n  Browser version: avaaz serve\n  Check installation: avaaz status\n  Update Git checkout: avaaz update\n'
