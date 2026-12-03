@@ -14,9 +14,6 @@ ok() { printf '  \033[1;32m✓\033[0m %s\n' "$*"; }
 warn() { printf '  \033[1;33m!\033[0m %s\n' "$*"; }
 die() { printf '\n  \033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
-for name in curl tar sha256sum grep sed sort tail; do
-	command -v "$name" >/dev/null 2>&1 || die "Required command not found: $name"
-done
 mkdir -p "$local_bin" "$local_apps" "$local_icons" "$config_dir"
 
 find_nw_runtime() {
@@ -43,6 +40,9 @@ if nw_command="$(find_nw_runtime)"; then
 	ok "Found $nw_source: $nw_command"
 	ok 'No NW.js download is necessary.'
 else
+	for name in curl tar sha256sum grep sed sort tail; do
+		command -v "$name" >/dev/null 2>&1 || die "Required command not found: $name"
+	done
 	say 'NW.js was not found; installing a shared user-local copy'
 	case "$(uname -m)" in
 		x86_64|amd64) nw_arch='linux-x64' ;;
@@ -109,8 +109,7 @@ config_file="$HOME/.config/avaaz/install.conf"
 source "$config_file"
 repo_dir="$AVAAZ_REPO_DIR"
 nw_command="$AVAAZ_NW_COMMAND"
-command_name="$1"
-[[ -n "$command_name" ]] || command_name=launch
+if (($#)); then command_name="$1"; else command_name=launch; fi
 case "$command_name" in
 	launch|open)
 		[[ -d "$repo_dir" ]] || { printf 'Avaaz directory not found: %s\nRun bash install.sh from its new location.\n' "$repo_dir" >&2; exit 1; }
