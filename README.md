@@ -18,8 +18,7 @@ Clone the repository and run the installer:
 ```bash
 git clone https://github.com/openrenders/Avaaz.git
 cd Avaaz
-chmod +x install.sh serve.sh uninstall.sh
-./install.sh
+bash install.sh
 ```
 
 The installer registers an `avaaz` command in `~/.local/bin` and creates a desktop launcher in `~/.local/share/applications`.
@@ -36,7 +35,7 @@ Run the browser version:
 avaaz serve
 ```
 
-Or run `./serve.sh` directly. Python 3 is preferred; Node.js is used as a fallback. The server binds to `127.0.0.1`, chooses the next available port if necessary, and opens the browser when `xdg-open` is available. Use `--no-browser` to suppress that behaviour or `--port 8080` to request a different starting port.
+Or run `bash serve.sh` directly. Python 3 is preferred; Node.js is used as a fallback. The server binds to `127.0.0.1`, chooses the next available port if necessary, and opens the browser when `xdg-open` is available. Use `--no-browser` to suppress that behaviour or `--port 8080` to request a different starting port.
 
 ## NW.js installation and detection
 
@@ -56,7 +55,7 @@ If none is found, the installer downloads the latest stable Linux SDK build from
 
 A `current` symlink points to the installed version, and `~/.local/bin/nw` is generated as a stable launcher. This shared runtime can be used by other NW.js applications. No `sudo` access is required.
 
-Running `./install.sh` again refreshes Avaaz's registered checkout path and generated desktop integration. It does not download NW.js when an existing `nw-dev`, `nw`, or `nwjs` command is available.
+Running `bash install.sh` again refreshes Avaaz's registered checkout path and generated desktop integration. It does not download NW.js when an existing `nw-dev`, `nw`, or `nwjs` command is available.
 
 ## Commands
 
@@ -66,11 +65,11 @@ Running `./install.sh` again refreshes Avaaz's registered checkout path and gene
 | `avaaz serve` | Start the local browser server |
 | `avaaz status` | Show registered paths and Git status |
 | `avaaz update` | Fetch and fast-forward the current Git branch, only when the working tree is clean |
-| `./install.sh` | Install or refresh the local integration |
-| `./uninstall.sh` | Remove Avaaz's command, desktop entry, icon, and registration |
-| `./uninstall.sh --purge-data` | Also remove Avaaz's application data after confirmation |
+| `bash install.sh` | Install or refresh the local integration |
+| `bash uninstall.sh` | Remove Avaaz's command, desktop entry, icon, and registration |
+| `bash uninstall.sh --purge-data` | Also remove Avaaz's application data after confirmation |
 
-`avaaz update` never discards local changes and uses `git merge --ff-only`; it stops if the checkout is dirty, has no upstream, or cannot be fast-forwarded. After updating scripts, rerun `./install.sh` to refresh the generated launcher.
+`avaaz update` never discards local changes and uses `git merge --ff-only`; it stops if the checkout is dirty, has no upstream, or cannot be fast-forwarded. After updating scripts, rerun `bash install.sh` to refresh the generated launcher.
 
 ## Uninstall
 
