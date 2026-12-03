@@ -2,6 +2,8 @@
 
 A focused, lightweight multitrack audio editor that runs in your browser or as a Node WebKit (NW.js) application.
 
+**Try Avaaz online:** [openrenders.github.io/Avaaz](https://openrenders.github.io/Avaaz/) (available after GitHub Pages is enabled for the repository).
+
 ## Features
 
 - Record directly into tracks, with pause/resume and input monitoring.
@@ -36,6 +38,14 @@ avaaz serve
 ```
 
 Or run `bash serve.sh` directly. Python 3 is preferred; Node.js is used as a fallback. The server binds to `127.0.0.1`, chooses the next available port if necessary, and opens the browser when `xdg-open` is available. Use `--no-browser` to suppress that behaviour or `--port 8080` to request a different starting port.
+
+## GitHub Pages
+
+A GitHub Actions workflow publishes the browser app to [https://openrenders.github.io/Avaaz/](https://openrenders.github.io/Avaaz/) whenever changes are pushed to `main`. It can also be started manually from the Actions tab.
+
+The workflow publishes only the app files (`index.html`, `script/`, `styles/`, `icons/`, `icon.svg`, and `manifest.json`); it does not publish the installer, server scripts, or development files.
+
+To enable the first deployment, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. GitHub will then run the workflow and make the site available at the URL above. Subsequent pushes to `main` deploy automatically.
 
 ## NW.js installation and detection
 
