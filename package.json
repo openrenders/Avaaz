@@ -2,6 +2,7 @@
 	"name": "Avaaz",
 	"main": "index.html",
 	"window": {
-		"frame": false
+		"frame": false,
+		"icon": "icon.svg"
 	}
 }
