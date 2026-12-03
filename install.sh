@@ -155,6 +155,7 @@ Icon=$local_icons/avaaz.svg
 Terminal=false
 Categories=AudioVideo;Audio;AudioVideoEditing;
 StartupNotify=true
+StartupWMClass=Avaaz
 DESKTOP
 if command -v update-desktop-database >/dev/null 2>&1; then
 	update-desktop-database "$local_apps" >/dev/null 2>&1 || true
