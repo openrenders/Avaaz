@@ -1,0 +1,7 @@
+{
+	"name": "Avaaz",
+	"main": "index.html",
+	"window": {
+		"frame": false
+	}
+}

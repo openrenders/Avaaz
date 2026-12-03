@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="shortcut icon" href="icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles/style.css" />
+<title>Avaaz</title>
+</head>
+<body>
+	<div id="meter" title="Input level"><i></i></div>
+	<div class="bar" id="top">
+		<div class="grp" id="clock"><span id="tcur">00:00.00</span><span id="ttot" class="dim">/ 00:00.00</span></div>
+		<div class="grow"></div>
+		<div class="grp">
+			<button id="toStart" title="Go to start (Home)">⏮</button>
+			<button id="rec" class="tp rec" title="Record / Stop (R)">● Record</button>
+			<button id="play" class="tp" title="Play / Pause (Space)">▶ Play</button>
+		</div>
+		<span class="sp"></span>
+		<div class="grp ov" data-p="2"><button id="imp" title="Open audio or project (Ctrl+O)">Open…</button><button id="saveProj" title="Save project (Ctrl+S)">Save project</button></div>
+		<div class="grp ov" data-p="1"><button id="files-btn" title="Files panel (Ctrl+B)">📁</button></div>
+		<div class="grp"><button id="cfg" title="Settings (Ctrl+,)">⚙</button><button id="moreTop" class="more" title="More" hidden>⋯</button></div>
+		<input type="file" id="file" accept="audio/*,.json" hidden multiple>
+	</div>
+	<div class="bar" id="tools">
+		<div class="grp ov" data-p="6"><button id="cut" title="Cut (Ctrl+X)">✂ Cut</button><button id="copy" title="Copy (Ctrl+C)">⧉ Copy</button><button id="paste" title="Paste at cursor (Ctrl+V)">📋 Paste</button></div>
+		<div class="grp ov" data-p="7"><button id="split" title="Split (S)">Split</button><button id="del" title="Delete selection">Delete</button><button id="trim" title="Trim to selection (T)">Trim</button><button id="sil" title="Silence selection">Silence</button><button id="rename" title="Rename clip at cursor (F2) - or double-click a clip's title">Rename</button></div>
+		<div class="grp ov" data-p="5"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button></div>
+		<div class="grp ov" data-p="3" id="modes"><button id="tSnap" class="tog"><span class="fi">🧲</span><span>Snap</span></button><button id="tRipple" class="tog"><span class="fi">↔</span><span>Close gaps</span></button><button id="tPaste" class="tog"><span class="fi">⤓</span><span>Insert paste</span></button></div>
+		<div class="ov lab" data-p="2"><span class="lbl"><u>E</u>dit</span><div class="seg" id="scope" title="Whether edits apply to the selected track or every track"><button data-v="0">This track</button><button data-v="1">All tracks</button></div></div>
+		<div class="ov lab" data-p="1"><span class="lbl"><u>F</u>ollow</span><div class="seg" id="follow" title="Scroll lock: how the view follows the playhead"><button data-v="off">Off</button><button data-v="page">Page</button><button data-v="center">Lock</button></div></div>
+		<span class="sp"></span>
+		<div class="grp"><button id="expBtn" class="primary" title="Export… (Ctrl+E)"><span class="fi" id="expIco">⭳</span><span>Export</span></button><button id="moreTools" class="more" title="More tools" hidden>⋯</button></div>
+	</div>
+	<div class="moremenu" id="mmTop" hidden></div>
+	<div class="moremenu" id="mmTools" hidden></div>
+
+	<div id="main">
+	<div id="left">
+		<div id="area">
+		<div id="heads"><div id="hin"></div></div>
+		<div id="wrap"><div id="inner"><canvas id="cv"></canvas></div></div>
+		<input type="text" id="ren" hidden>
+		</div>
+		<div id="hbar"><div id="hsp"></div><div id="hs" title="Drag to scroll · drag the edges to zoom · double-click to fit"><div id="thumb"><i class="e l"></i><i class="e r"></i></div></div></div>
+	</div>
+	<aside id="side">
+		<div class="sh">Files <span class="sp"></span><button id="sideClose" style="padding:2px 8px">×</button></div>
+		<div id="dirBar">
+		<b id="dirName">No folder</b>
+		<div class="btns"><button id="openDir">Open folder…</button><button id="newProj" title="Create a project folder" hidden>New project</button><button id="reconnect" class="primary" hidden>Reconnect</button><button id="refresh" title="Refresh list">↻</button><button id="forget">Forget</button></div>
+		</div>
+		<div id="dirMsg" class="dim"></div>
+		<div id="files"></div>
+		<div id="store" hidden>
+			<div class="sth"><span>Storage</span><button id="cleanBtn" title="Delete recordings that no clip uses">Clean up…</button></div>
+			<div id="sbar"><i id="sbU"></i><i id="sbT"></i><i id="sbO"></i></div>
+			<div id="sinfo"></div>
+		</div>
+	</aside>
+	</div>
+
+	<span id="status" class="dim">Ready</span>
+
+	<div id="modal" hidden><div id="panel">
+		<div class="phd"><h3>Settings</h3><div class="seg tabs" id="stabs"></div><span class="sp"></span><button id="closeCfg" class="x" title="Close (Esc)">×</button></div>
+		<div id="sbody"></div>
+		<div class="pft"><button id="resetKeys" hidden>Reset shortcuts</button><button id="resetAll">Reset all settings</button></div>
+	</div></div>
+
+	<div id="expPop" hidden>
+		<div class="ph">Export</div>
+		<div class="seg" id="expFmtSeg"></div>
+		<div id="expQRow"><div class="lbl" style="margin:0 0 4px">Opus quality</div><div class="seg" id="expQSeg"></div></div>
+		<label class="dim"><input type="checkbox" id="selOnly" disabled> Selection only</label>
+		<label class="dim">File name <input type="text" id="fname" value="mix" style="width:100%"></label>
+		<div id="expInfo" class="dim"></div>
+		<button id="expGo" class="primary">Export</button>
+	</div>
+
+	<div id="dlg" hidden><div id="dlgP">
+		<h3 id="dlgT"></h3><p id="dlgX"></p><div id="dlgR"></div>
+		<input type="text" id="dlgI" hidden>
+		<div class="row"><span class="sp"></span><button id="dlgNo">Cancel</button><button id="dlgOk" class="primary">OK</button></div>
+	</div></div>
+	<div id="ctx" hidden></div>
+
+	<script src="script/icons.js"></script>
+	<script src="script/codec.js"></script>
+	<script src="script/app.js"></script>
+</body>
+</html>
